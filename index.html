@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panadería Artesanal - Sabor y Tradición</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --marron-oscuro: #5D4037;
+            --marron-medio: #8D6E63;
+            --marron-claro: #A1887F;
+            --crema: #FFF8E1;
+            --crema-oscuro: #FFECB3;
+            --crema-claro: #FFFDF5;
+            --blanco: #FFFFFF;
+            --negro: #212121;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--blanco);
+            color: var(--negro);
+            line-height: 1.6;
+        }
+
+        /* Header y Navegación con fondo distorsionado animado */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(141, 110, 99, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(93, 64, 55, 0.5) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 40%, rgba(161, 136, 127, 0.3) 0%, transparent 40%),
+                radial-gradient(ellipse at 60% 60%, rgba(255, 236, 179, 0.3) 0%, transparent 45%),
+                radial-gradient(ellipse at 10% 50%, rgba(93, 64, 55, 0.3) 0%, transparent 35%),
+                linear-gradient(135deg, var(--marron-oscuro) 0%, var(--marron-medio) 30%, var(--marron-claro) 70%, var(--crema-oscuro) 100%);
+            background-size: 200% 200%, 200% 200%, 200% 200%, 200% 200%, 200% 200%, 300% 300%;
+            animation: gradientShift 15s ease infinite, floatBlobs 20s ease-in-out infinite;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(255, 248, 225, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 70% 30%, rgba(141, 110, 99, 0.3) 0%, transparent 40%);
+            animation: waveDistort 10s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255, 255, 255, 0.03) 35px, rgba(255, 255, 255, 0.03) 70px),
+                repeating-linear-gradient(-45deg, transparent, transparent 25px, rgba(93, 64, 55, 0.05) 25px, rgba(93, 64, 55, 0.05) 50px);
+            pointer-events: none;
+            animation: patternMove 30s linear infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%, 50% 50%, 100% 50%, 50% 100%, 0% 0%, 0% 50%;
+            }
+            25% {
+                background-position: 100% 50%, 0% 50%, 50% 100%, 100% 0%, 50% 50%, 50% 100%;
+            }
+            50% {
+                background-position: 50% 100%, 100% 50%, 0% 50%, 50% 0%, 100% 100%, 100% 50%;
+            }
+            75% {
+                background-position: 0% 0%, 50% 100%, 100% 0%, 0% 50%, 50% 0%, 50% 0%;
+            }
+            100% {
+                background-position: 0% 50%, 50% 50%, 100% 50%, 50% 100%, 0% 0%, 0% 50%;
+            }
+        }
+
+        @keyframes floatBlobs {
+            0%, 100% {
+                background-size: 200% 200%, 200% 200%, 200% 200%, 200% 200%, 200% 200%, 300% 300%;
+            }
+            50% {
+                background-size: 250% 250%, 250% 250%, 250% 250%, 250% 250%, 250% 250%, 400% 400%;
+            }
+        }
+
+        @keyframes waveDistort {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.5;
+            }
+            33% {
+                transform: translate(30px, -30px) scale(1.1);
+                opacity: 0.7;
+            }
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes patternMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--crema);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo i {
+            color: var(--crema-oscuro);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--crema);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--crema-oscuro);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--crema);
+            color: var(--marron-oscuro);
+            text-shadow: none;
+        }
+
+        .nav-menu a:hover::after {
+            width: 80%;
+        }
+
+        .mobile-menu {
+            display: none;
+            color: var(--crema);
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(rgba(93, 64, 55, 0.7), rgba(93, 64, 55, 0.7)),
+                        url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200') center/cover;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--blanco);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--crema);
+            color: var(--marron-oscuro);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .btn:hover {
+            background-color: var(--crema-oscuro);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--marron-oscuro);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--marron-oscuro), var(--marron-claro));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Nosotros */
+        .nosotros {
+            background-color: var(--blanco);
+        }
+
+        .nosotros-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .nosotros-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .nosotros-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .nosotros-text h3 {
+            color: var(--marron-oscuro);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .nosotros-text p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Servicios */
+        .servicios {
+            background-color: var(--crema);
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .servicio-card {
+            background: var(--blanco);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .servicio-card i {
+            font-size: 3rem;
+            color: var(--marron-medio);
+            margin-bottom: 1rem;
+        }
+
+        .servicio-card h3 {
+            color: var(--marron-oscuro);
+            margin-bottom: 1rem;
+        }
+
+        /* Productos */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .producto-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .producto-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .producto-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .producto-info {
+            padding: 1.5rem;
+            background: var(--blanco);
+            text-align: center;
+        }
+
+        .producto-info h3 {
+            color: var(--marron-oscuro);
+            margin-bottom: 0.5rem;
+        }
+
+        /* FAQ */
+        .faq {
+            background-color: var(--crema);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--blanco);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--blanco);
+            border: none;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--marron-oscuro);
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: var(--crema);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Contacto */
+        .contacto-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contacto-info h3 {
+            color: var(--marron-oscuro);
+            margin-bottom: 1.5rem;
+        }
+
+        .contacto-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contacto-item i {
+            font-size: 1.5rem;
+            color: var(--marron-medio);
+            width: 40px;
+        }
+
+        .contacto-form {
+            background: var(--crema);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--marron-oscuro);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--marron-claro);
+            border-radius: 5px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--marron-medio);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            background: var(--marron-oscuro);
+            color: var(--blanco);
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: var(--marron-medio);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--marron-oscuro) 0%, var(--marron-medio) 100%);
+            color: var(--crema);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--crema-oscuro);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--crema);
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        .footer-section a:hover {
+            color: var(--crema-oscuro);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: var(--crema);
+            color: var(--marron-oscuro);
+            border-radius: 50%;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--crema-claro);
+            color: var(--marron-oscuro);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--marron-claro);
+            color: var(--crema);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .nosotros-content,
+            .contacto-content {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <i class="fas fa-bread-slice"></i>
+                Panadería Artesanal
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#faq">Preguntas Frecuentes</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>El Sabor de lo Hecho en Casa</h1>
+            <p>Pan artesanal, pasteles y dulces elaborados con amor y tradición</p>
+            <a href="#contacto" class="btn">Haz tu Pedido</a>
+        </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section class="nosotros" id="nosotros">
+        <h2 class="section-title">Sobre Nosotros</h2>
+        <div class="nosotros-content">
+            <div class="nosotros-img">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600" alt="Interior de panadería acogedor con ambiente cálido">
+            </div>
+            <div class="nosotros-text">
+                <h3>Tradición y Pasión en Cada Mordida</h3>
+                <p>Somos una panadería familiar con más de 20 años de experiencia creando productos artesanales de la más alta calidad. Nuestro compromiso es ofrecerle a cada cliente el auténtico sabor del pan recién horneado, pasteles exquisitos y dulces que endulzan sus momentos especiales.</p>
+                <p>Utilizamos ingredientes naturales y técnicas tradicionales combinadas con un toque moderno para crear productos únicos que deleitan el paladar. Nuestro espacio está diseñado para que disfrutes de un ambiente cálido y acogedor, perfecto para compartir con familia y amigos.</p>
+                <p>Creemos en la importancia de los detalles y en el valor de lo hecho a mano. Cada producto que sale de nuestro horno es elaborado con dedicación y amor.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="servicios" id="servicios">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <i class="fas fa-motorcycle"></i>
+                <h3>Delivery a Domicilio</h3>
+                <p>Llevamos el sabor de nuestros productos hasta la puerta de tu casa. Servicio rápido y seguro para que disfrutes sin salir de casa.</p>
+            </div>
+            <div class="servicio-card">
+                <i class="fas fa-birthday-cake"></i>
+                <h3>Pasteles Personalizados</h3>
+                <p>Creamos pasteles únicos para tus celebraciones especiales. Bodas, cumpleaños, aniversarios y más.</p>
+            </div>
+            <div class="servicio-card">
+                <i class="fas fa-coffee"></i>
+                <h3>Cafetería</h3>
+                <p>Disfruta de nuestro café de especialidad acompañado de los mejores panes y pasteles en un ambiente acogedor.</p>
+            </div>
+            <div class="servicio-card">
+                <i class="fas fa-users"></i>
+                <h3>Eventos y Catering</h3>
+                <p>Servicio de catering para eventos corporativos y privados. Mesas de dulces y desayunos empresariales.</p>
+            </div>
+            <div class="servicio-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Talleres de Panadería</h3>
+                <p>Aprende el arte de la panadería con nuestros talleres prácticos. Ideal para principiantes y amantes del pan.</p>
+            </div>
+            <div class="servicio-card">
+                <i class="fas fa-gift"></i>
+                <h3>Canastas de Regalo</h3>
+                <p>Sorprende a tus seres queridos con nuestras canastas llenas de delicias artesanales seleccionadas especialmente.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos">
+        <h2 class="section-title">Nuestros Productos</h2>
+        <div class="productos-grid">
+            <div class="producto-card">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400" alt="Pan artesanal">
+                <div class="producto-info">
+                    <h3>Pan Artesanal</h3>
+                    <p>Variedad de panes elaborados con masa madre y fermentación natural</p>
+                </div>
+            </div>
+            <div class="producto-card">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400" alt="Pasteles">
+                <div class="producto-info">
+                    <h3>Pasteles y Tortas</h3>
+                    <p>Deliciosos pasteles para cada ocasión, hechos con ingredientes frescos</p>
+                </div>
+            </div>
+            <div class="producto-card">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400" alt="Croissants">
+                <div class="producto-info">
+                    <h3>Bollería Francesa</h3>
+                    <p>Croissants, pains au chocolat y más especialidades francesas</p>
+                </div>
+            </div>
+            <div class="producto-card">
+                <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=400" alt="Café">
+                <div class="producto-info">
+                    <h3>Café de Especialidad</h3>
+                    <p>Selección de los mejores granos para acompañar tus momentos</p>
+                </div>
+            </div>
+            <div class="producto-card">
+                <img src="https://images.unsplash.com/photo-1558326567-98ae2405596b?w=400" alt="Galletas">
+                <div class="producto-info">
+                    <h3>Galletas y Dulces</h3>
+                    <p>Galletas artesanales y dulces tradicionales hechos con recetas únicas</p>
+                </div>
+            </div>
+            <div class="producto-card">
+                <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=400" alt="Desayunos">
+                <div class="producto-info">
+                    <h3>Desayunos Sorpresa</h3>
+                    <p>Desayunos completos para sorprender en fechas especiales</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <h2 class="section-title">Preguntas Frecuentes</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Hacen entregas a domicilio?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Sí, ofrecemos servicio de delivery a domicilio. Realizamos entregas en un radio de 10km desde nuestra ubicación. El tiempo de entrega es de 30-45 minutos y el costo varía según la distancia. Puedes hacer tu pedido por teléfono o a través de nuestras redes sociales.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Con cuánta anticipación debo pedir un pastel personalizado?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Para pasteles personalizados, recomendamos hacer el pedido con al menos 3-5 días de anticipación. Para eventos especiales como bodas, sugerimos contactarnos con 2-3 semanas de anticipación para garantizar la disponibilidad y crear el diseño perfecto.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Utilizan ingredientes orgánicos?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Sí, nos esforzamos por utilizar ingredientes naturales y orgánicos siempre que es posible. Trabajamos con proveedores locales y seleccionamos harinas de alta calidad, huevos de granja y productos frescos para garantizar el mejor sabor y calidad.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Tienen opciones sin gluten o veganas?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Sí, ofrecemos una selección de productos sin gluten y opciones veganas. Contamos con panes, galletas y pasteles especiales para diferentes necesidades dietéticas. Te recomendamos consultar disponibilidad el día anterior o hacer un pedido personalizado.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Cuál es el horario de atención?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>Estamos abiertos de lunes a sábado de 7:00 am a 8:00 pm, y domingos de 7:00 am a 3:00 pm. Nuestro pan más fresco sale del horno cada mañana, por lo que te recomendamos visitarnos temprano para mayor variedad.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    ¿Aceptan pedidos para eventos grandes?
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>¡Absolutamente! Atendemos eventos de todos los tamaños, desde pequeñas reuniones hasta bodas y eventos corporativos grandes. Ofrecemos servicios de catering completos con mesas de dulces, desayunos empresariales y postres personalizados. Contáctanos para una cotización personalizada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contacto-content">
+            <div class="contacto-info">
+                <h3>Visítanos o Contáctanos</h3>
+                <p style="margin-bottom: 2rem;">Estamos aquí para atenderte. Ven a conocer nuestro local o contáctanos para hacer tu pedido.</p>
+                
+                <div class="contacto-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Dirección</strong><br>
+                        Calle Principal #123, Colonia Centro<br>
+                        Ciudad de México, CP 06000
+                    </div>
+                </div>
+                
+                <div class="contacto-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Teléfono</strong><br>
+                        (55) 1234-5678<br>
+                        (55) 8765-4321
+                    </div>
+                </div>
+                
+                <div class="contacto-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong><br>
+                        info@panaderiaartesanal.com<br>
+                        pedidos@panaderiaartesanal.com
+                    </div>
+                </div>
+                
+                <div class="contacto-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Horario de Atención</strong><br>
+                        Lunes a Sábado: 7:00 am - 8:00 pm<br>
+                        Domingo: 7:00 am - 3:00 pm
+                    </div>
+                </div>
+
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="contacto-form">
+                <form>
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos qué necesitas..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Panadería Artesanal</h3>
+                <p>Elaborando productos de calidad con amor y tradición desde 2004. Cada producto es único y hecho a mano.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <p><a href="#inicio">Inicio</a></p>
+                <p><a href="#nosotros">Nosotros</a></p>
+                <p><a href="#servicios">Servicios</a></p>
+                <p><a href="#productos">Productos</a></p>
+                <p><a href="#faq">Preguntas Frecuentes</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <p><a href="#">Delivery a Domicilio</a></p>
+                <p><a href="#">Pasteles Personalizados</a></p>
+                <p><a href="#">Catering para Eventos</a></p>
+                <p><a href="#">Talleres de Panadería</a></p>
+                <p><a href="#">Canastas de Regalo</a></p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Calle Principal #123, Ciudad de México</p>
+                <p><i class="fas fa-phone"></i> (55) 1234-5678</p>
+                <p><i class="fas fa-envelope"></i> info@panaderiaartesanal.com</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Panadería Artesanal. Todos los derechos reservados. | Hecho con <i class="fas fa-heart"></i> y harina</p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+            this.reset();
+        });
+
+        // Mobile menu toggle (basic)
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            alert('Menú móvil - En una implementación completa, esto abriría un menú desplegable');
+        });
+    </script>
+</body>
+</html>
